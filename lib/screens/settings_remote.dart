@@ -1,4 +1,4 @@
-import 'package:animated_toggle_switch/animated_toggle_switch.dart';
+import 'package:farm_pulse/screens/widget/fan_widget.dart';
 import 'package:flutter/material.dart';
 
 class SettingsRemote extends StatefulWidget {
@@ -15,14 +15,17 @@ class _SettingsRemoteState extends State<SettingsRemote> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        AnimatedToggleSwitch<int>.rolling(
-          current: value,
-          values: const [0, 1, 2, 3],
-          onChanged: (i) => setState(() => value = i),
-          iconBuilder: (i, selected) =>
-              const Icon(Icons.person, color: Colors.white, size: 20),
-        ),
+        Row(children: [FanWidget(),]),
       ],
     );
+  }
+}
+
+class MyWidget extends StatelessWidget {
+  const MyWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Placeholder();
   }
 }

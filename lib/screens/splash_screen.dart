@@ -13,13 +13,14 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     Future.delayed(Duration(seconds: 3), () {
       if (!mounted) return 0;
-      Navigator.push(
+      Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(
           builder: (context) {
             return HomeScreen();
           },
         ),
+        (route) => false,
       );
     });
     super.initState();
